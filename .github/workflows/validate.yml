@@ -1,0 +1,48 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Manifests parse and versions match
+        run: ./scripts/package.sh --check
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: claude plugin validate --strict
+        run: npx -y @anthropic-ai/claude-code plugin validate --strict .
+
+      - name: Manifest URLs resolve
+        run: |
+          urls=$(jq -r '.. | strings | select(test("^https://")) | select(test("schema") | not)' \
+            plugin.json .claude-plugin/plugin.json server.json | sort -u)
+          status=0
+          for url in $urls; do
+            # The MCP endpoint itself needs auth; check it separately below.
+            [ "$url" = "https://api.ccreward.app/mcp" ] && continue
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -L --max-time 20 "$url") || true
+            case "$code" in
+              2??) echo "ok   $code $url" ;;
+              401|403|429) echo "::warning::$code (bot protection?) $url" ;;
+              *) echo "::error::$code $url"; status=1 ;;
+            esac
+          done
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 -X POST https://api.ccreward.app/mcp) || true
+          case "$code" in
+            401) echo "ok   $code https://api.ccreward.app/mcp (auth required, as expected)" ;;
+            *) echo "::error::unexpected $code from https://api.ccreward.app/mcp"; status=1 ;;
+          esac
+          exit $status

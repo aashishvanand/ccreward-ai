@@ -7,7 +7,7 @@ dist/
 # Private: kept locally, not published
 custom-gpt/
 RELEASING.md
+TODO.md
 # Local tool state
 .cloudflare/
 .codex/
-.DS_Store

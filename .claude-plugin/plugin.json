@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "ccreward",
   "displayName": "ccreward",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Calculate exact credit card rewards for every transaction in India and Singapore: points, miles or cashback for your card, spend amount and merchant. Look up cards, merchant MCCs and airline/hotel transfer partners. Powered by ccreward.app.",
   "author": {
     "name": "Aashish Vivekanand",
@@ -13,8 +13,8 @@
   "license": "MIT",
   "keywords": ["credit card", "rewards", "cashback", "miles", "points", "mcc", "india", "singapore", "finance"],
   "icon": "./assets/icon.png",
-  "documentationUrl": "https://ccreward.app/mcp",
-  "supportUrl": "https://ccreward.app",
+  "documentationUrl": "https://developer.ccreward.app/mcp/clients/claude-code",
+  "supportUrl": "https://ccreward.app/faq",
   "privacyPolicyUrl": "https://ccreward.app/privacy",
   "termsOfServiceUrl": "https://ccreward.app/terms"
 }

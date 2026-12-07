@@ -1,6 +1,6 @@
 # ccreward AI
 
-![ccreward](./assets/logo.png)
+<img src="./assets/logo.png" alt="ccreward" width="200">
 
 Find out exactly how many points, miles or cashback you earn on any transaction with Indian 🇮🇳 and Singapore 🇸🇬 credit cards, right inside your AI assistant. Ask in plain language — "How many miles for S$200 on UOB PRVI Miles at a Marriott?" — and ccreward resolves your card, looks up the merchant category code (MCC), asks any card-specific questions, and returns the exact reward computed by [ccreward.app](https://ccreward.app).
 
@@ -15,6 +15,9 @@ This repository packages ccreward for **Claude** (claude.ai, Cowork, Claude Code
 | ChatGPT | Add the **ccreward** plugin from ChatGPT's plugin directory |
 | Codex | Install the **ccreward** plugin from the Codex plugin directory |
 | Any other MCP client | Add the remote server `https://api.ccreward.app/mcp` (Streamable HTTP, OAuth) |
+
+Step-by-step setup for each app (Cursor, VS Code, Codex, Zed, Goose, opencode and more), sign-in options and limits:
+[developer.ccreward.app/mcp](https://developer.ccreward.app/mcp).
 
 ## What it does
 
@@ -59,6 +62,7 @@ ccreward calculates rewards for cards you already hold. It does not recommend ca
 
 - Website: https://ccreward.app
 - Developers / API: https://developer.ccreward.app
+- MCP setup guides: https://developer.ccreward.app/mcp
 - iOS app: https://apps.apple.com/in/app/ccreward/id6736835206
 - Android app: https://play.google.com/store/apps/details?id=app.ccreward
 
