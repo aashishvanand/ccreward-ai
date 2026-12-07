@@ -23,12 +23,14 @@ jobs:
           node-version: 22
 
       - name: claude plugin validate --strict
-        run: npx -y @anthropic-ai/claude-code plugin validate --strict .
+        run: |
+          npx -y @anthropic-ai/claude-code plugin validate --strict plugins/ccreward
+          npx -y @anthropic-ai/claude-code plugin validate .
 
       - name: Manifest URLs resolve
         run: |
           urls=$(jq -r '.. | strings | select(test("^https://")) | select(test("schema") | not)' \
-            plugin.json .claude-plugin/plugin.json server.json | sort -u)
+            plugin.json plugins/ccreward/.claude-plugin/plugin.json server.json | sort -u)
           status=0
           for url in $urls; do
             # The MCP endpoint itself needs auth; check it separately below.

@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "ccreward",
-      "source": "./",
+      "source": "./plugins/ccreward",
       "description": "Credit card rewards calculator for India and Singapore"
     }
   ]
