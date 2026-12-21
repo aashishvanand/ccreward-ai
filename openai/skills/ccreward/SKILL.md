@@ -27,7 +27,7 @@ Everything else (card questions, reward calculation, best card, transfer routes,
    - Empty → skip to step 5.
    - Questions whose `applicableMCCs` is empty or contains the MCC → **ask the user** with the options shown, then wait for the answer. Skip questions whose `applicableMCCs` doesn't include the MCC.
    - Only ask a question with `dependsOn` if its parent question was answered with the matching value; otherwise leave it out of `answers`.
-   - **Never answer a question for the user and never use a default value to skip asking.**
+   - **Never answer a question for the user and never assume an answer to skip asking.**
 5. **Calculate**: call `ccreward_calculate_reward` with `bank`, `cardName`, `amount`, `mcc`, `country`, and `answers` as a **JSON-encoded string** keyed by each question's `name`, e.g. `"{\"isSwiggyTransaction\":true,\"swiggyPlatform\":\"eligible\"}"`.
 6. **Answer**: lead with the tool's `rewardText`, then the useful details (points/miles/cashback, cash value, category, rate). Keep it short.
 
