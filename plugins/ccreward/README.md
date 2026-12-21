@@ -23,11 +23,11 @@ Find out exactly how many points, miles or cashback you earn on any transaction 
 - **Skill** (`skills/ccreward`): the workflow Claude follows to resolve the card, find the MCC, ask the card's questions and report the result. Claude never estimates a reward itself.
 - **MCP server** (`https://api.ccreward.app/mcp`): the hosted ccreward server, over Streamable HTTP with OAuth.
 
-The plugin runs no local code, scripts or hooks.
+The plugin runs nothing on your machine: everything happens on the hosted ccreward server.
 
 ## Signing in
 
-Card search, card details, MCC lookup and transfer partners work without an account. Reward calculations, best-card comparisons, transfer routes and saved cards need a ccreward account: the first time you use one, you're asked to sign in through OAuth. In Claude Code, run `/mcp`, select **ccreward** and choose **Authenticate**.
+Card search, card details, MCC lookup and transfer partners work without an account. Reward calculations, best-card comparisons, transfer routes and saved cards need a ccreward account: the first time you use one, you're asked to sign in through OAuth.
 
 Calculations use credits on your ccreward account. See [ccreward.app/mcp](https://ccreward.app/mcp) for how credits work.
 
