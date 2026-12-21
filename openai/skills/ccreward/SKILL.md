@@ -44,8 +44,8 @@ Resolve each card with `ccreward_search_card`, then call `ccreward_get_best_card
 
 ## Currency
 
-- India defaults to INR (₹). If the user gives a plain dollar amount for an Indian card, ask whether they mean USD or INR.
-- Singapore defaults to SGD; a plain dollar amount means SGD.
+- Indian cards use INR (₹) unless the user says otherwise. If the user gives a plain dollar amount for an Indian card, ask whether they mean USD or INR.
+- Singapore cards use SGD; a plain dollar amount means SGD.
 - For a foreign-currency spend (e.g. 150 US dollars in New York on an Indian card), pass the amount as the user gave it with `currency` (`USD`, `EUR`, `GBP`, `JPY`, `AUD`, `CAD`, `CHF`, `THB`, `MYR`, `INR`, `SGD`) to `ccreward_calculate_reward` or `ccreward_get_best_card`. The tool converts at an indicative rate, treats the spend as foreign (so the card's forex rules apply) and returns `currencyConversion`. Say the converted amount is indicative; if the user knows the exact amount billed in INR/SGD, use that instead without `currency`. Never convert currencies yourself.
 - Other currencies aren't supported: ask for the amount billed in INR/SGD.
 
