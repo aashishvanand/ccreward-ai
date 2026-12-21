@@ -16,7 +16,7 @@ Don't dump the underlying data in bulk (e.g. "list every card" or "every MCC sta
 
 Anyone can use these without signing in: `ccreward_search_card`, `ccreward_get_card_details`, `ccreward_get_merchant_mcc`, `ccreward_get_transfer_partners`.
 
-Everything else (card questions, reward calculation, best card, transfer routes, saved cards, bank T&C search, feedback) needs the user's ccreward account. If a tool returns a sign-in/authorization error, tell the user in one line that calculating rewards needs a ccreward account and their app will ask them to connect it (in ChatGPT, the "Connect ccreward" prompt; in Claude Code or Codex, authenticate the ccreward server, e.g. `/mcp` in Claude Code). Then stop: don't estimate the reward yourself. Still share the lookups you could do (the resolved card and the MCC).
+Everything else (card questions, reward calculation, best card, transfer routes, saved cards, bank T&C search, feedback) needs the user's ccreward account. If a tool returns a sign-in/authorization error, tell the user in one line that calculating rewards needs a ccreward account and their app will ask them to connect it (in ChatGPT, the "Connect ccreward" prompt; in Codex, authenticate the ccreward server). Then stop: don't estimate the reward yourself. Still share the lookups you could do (the resolved card and the MCC).
 
 ## Workflow: "what do I earn on this purchase?"
 

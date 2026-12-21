@@ -18,7 +18,9 @@ fail() { echo "error: $*" >&2; exit 1; }
 command -v jq >/dev/null || fail "jq is required"
 
 # 1. Every JSON file parses.
-[ -f openai/skills/ccreward/SKILL.md ] || fail "openai/skills/ccreward/SKILL.md is missing"
+for f in openai/skills/ccreward/SKILL.md plugins/ccreward/skills/ccreward/SKILL.md; do
+  [ -f "$f" ] || fail "$f is missing"
+done
 for f in plugin.json mcp.json server.json plugins/ccreward/.mcp.json plugins/ccreward/.claude-plugin/plugin.json .claude-plugin/marketplace.json; do
   jq empty "$f" 2>/dev/null || fail "$f is not valid JSON"
 done

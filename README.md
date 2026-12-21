@@ -51,7 +51,8 @@ ccreward calculates rewards for cards you already hold. It does not recommend ca
 
 | Path | Used by |
 | --- | --- |
-| `plugins/ccreward/skills/ccreward/SKILL.md` | All plugins: the workflow Claude, ChatGPT and Codex follow |
+| `plugins/ccreward/skills/ccreward/SKILL.md` | Claude plugin: the workflow Claude follows (no links or commands, for the directory policy check) |
+| `openai/skills/ccreward/SKILL.md` | ChatGPT / Codex bundle: the same workflow, with store links and sign-in steps. Keep both in step |
 | `assets/` | Icon and logo for every listing |
 | `plugins/ccreward/` | The Claude plugin (directory and Claude Code): `.claude-plugin/plugin.json`, icon, `.mcp.json`, skill |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace pointing at `plugins/ccreward` |
