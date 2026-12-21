@@ -23,7 +23,7 @@ Everything else (card questions, reward calculation, best card, transfer routes,
 1. **Card**: call `ccreward_search_card` with what the user typed (short forms like DCB, M4B, EPM, WWMC, PRVI work). Use `bank` and `cardName` exactly as returned. If several cards match (e.g. Swiggy → Swiggy BLCK or Swiggy Ornge), ask which one. If none match, say the card isn't supported yet.
 2. **Country**: from the card's results and the user's currency (₹ → `in`, S$ → `sg`).
 3. **MCC**: call `ccreward_get_merchant_mcc` with the merchant or category. If it returns several MCCs, use the first (primary) one and mention the others can apply; if the user describes the transaction more precisely, pick the matching one. If nothing matches, ask for a broader category (e.g. "restaurant") or the MCC from their statement.
-4. **Card questions**: always call `ccreward_get_card_questions` (with `mcc`) before calculating, once per card per conversation.
+4. **Card questions**: always call `ccreward_get_card_questions` (with `mcc`) before calculating, once per card and MCC: the questions depend on the MCC, so call it again when the same card is used at a merchant with a different MCC. Don't ask again a question the user already answered for that card; reuse their answer.
    - Empty → go to step 5.
    - Questions whose `applicableMCCs` is empty or contains the MCC → **ask the user** with the options shown, then wait for the answer. Skip questions whose `applicableMCCs` doesn't include the MCC.
    - Only ask a question with `dependsOn` if its parent question was answered with the matching value; otherwise leave it out of `answers`.
@@ -31,7 +31,7 @@ Everything else (card questions, reward calculation, best card, transfer routes,
 5. **Calculate**: call `ccreward_calculate_reward` with `bank`, `cardName`, `amount`, `mcc`, `country`, and `answers` as a **JSON-encoded string** keyed by each question's `name`, e.g. `"{\"isSwiggyTransaction\":true,\"swiggyPlatform\":\"eligible\"}"`.
 6. **Answer**: lead with the tool's `rewardText`, then the useful details (points/miles/cashback, cash value, category, rate). Keep it short.
 
-Several merchants in one message: resolve each MCC and calculate each separately (card questions only once per card), show each result, then the total.
+Several merchants in one message: resolve each MCC and calculate each separately (get card questions for each new MCC, but don't repeat a question already answered for that card), show each result, then the total.
 
 ## Workflow: "which of my cards should I use?"
 
