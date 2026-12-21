@@ -32,6 +32,8 @@ for f in plugins/ccreward/.claude-plugin/plugin.json server.json; do
   [ "$v" = "$version" ] || fail "version mismatch: plugin.json=$version, $f=$v"
 done
 # 3. The two copies of the icon are identical.
+[ -f assets/icon.png ] || fail "assets/icon.png is missing"
+[ -f plugins/ccreward/.claude-plugin/icon.png ] || fail "plugins/ccreward/.claude-plugin/icon.png is missing"
 cmp -s assets/icon.png plugins/ccreward/.claude-plugin/icon.png \
   || fail "assets/icon.png and plugins/ccreward/.claude-plugin/icon.png differ: copy one over the other"
 
