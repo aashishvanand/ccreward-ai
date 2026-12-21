@@ -15,7 +15,7 @@ Find out exactly how many points, miles or cashback you earn on any transaction 
 
 - How many points do I earn for ₹5,000 spent on Singapore Airlines using my Axis Atlas card?
 - I have HDFC Infinia, Axis Atlas and SBI Cashback. Which one should I use for a ₹5,000 restaurant bill?
-- How many miles do I get for S$200 on UOB PRVI Miles at a Marriott hotel in Singapore?
+- How many miles do I get for SGD 200 on UOB PRVI Miles at a Marriott hotel in Singapore?
 - Which airlines can I transfer Axis Atlas EDGE Miles to?
 
 ## What's included
