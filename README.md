@@ -11,10 +11,21 @@ This repository packages ccreward for **Claude** (claude.ai, Cowork, Claude Code
 | App | How |
 | --- | --- |
 | claude.ai / Cowork | Add **ccreward** from the [Claude directory](https://claude.ai/directory) |
-| Claude Code | `/plugin install ccreward --marketplace aashishvanand/ccreward-ai` |
+| Claude Code | `/plugin install ccreward --marketplace aashishvanand/ccreward-ai` (v2.1.275 or later; see [below](#claude-code)) |
 | ChatGPT | Add the **ccreward** plugin from ChatGPT's plugin directory |
 | Codex | Install the **ccreward** plugin from the Codex plugin directory |
 | Any other MCP client | Add the remote server `https://api.ccreward.app/mcp` (Streamable HTTP, OAuth) |
+
+### Claude Code
+
+The one-line install needs Claude Code v2.1.275 or later (`claude --version`). On older versions, add the marketplace and then install:
+
+```
+/plugin marketplace add aashishvanand/ccreward-ai
+/plugin install ccreward@ccreward-marketplace
+```
+
+Third-party marketplaces don't auto-update by default. To get new versions, open `/plugin`, go to the **Marketplaces** tab, select **ccreward-marketplace** and update it (or turn on auto-update there), or run `/plugin marketplace update ccreward-marketplace`.
 
 Step-by-step setup for each app (Cursor, VS Code, Codex, Zed, Goose, opencode and more), sign-in options and limits:
 [developer.ccreward.app/mcp](https://developer.ccreward.app/mcp).
@@ -37,7 +48,7 @@ Step-by-step setup for each app (Cursor, VS Code, Codex, Zed, Goose, opencode an
 
 ## Account and authentication
 
-The MCP server uses OAuth 2.1 (dynamic client registration with PKCE). The first time you use a ccreward tool you'll be asked to sign in with your ccreward account. In Claude Code, run `/mcp`, select **ccreward** and choose **Authenticate**. No API key is stored in this repository.
+The MCP server uses OAuth 2.1 (dynamic client registration with PKCE). Card search, card details, MCC lookup and transfer partners work without an account. Reward calculations, best-card comparisons, transfer routes and saved cards need a ccreward account: the first time you use one, you're asked to sign in. In Claude Code, run `/mcp`, select **ccreward** and choose **Authenticate**. No API key is stored in this repository.
 
 ## Data and privacy
 
@@ -57,7 +68,7 @@ ccreward calculates rewards for cards you already hold. It does not recommend ca
 | `plugins/ccreward/` | The Claude plugin (directory and Claude Code): `.claude-plugin/plugin.json`, icon, `.mcp.json`, skill |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace pointing at `plugins/ccreward` |
 | `plugin.json`, `mcp.json` | ChatGPT and Codex ([agent-plugins](https://agent-plugins.org) format) |
-| `scripts/package.sh` | Builds `dist/ccreward-openai.zip` for OpenAI submission |
+| `scripts/package.sh` | Builds `dist/ccreward-openai-<version>.zip` for OpenAI submission |
 
 ## Support
 

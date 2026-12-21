@@ -23,15 +23,15 @@ Everything else (card questions, reward calculation, best card, transfer routes,
 1. **Card**: call `ccreward_search_card` with what the user typed (short forms like DCB, M4B, EPM, WWMC, PRVI work). Use `bank` and `cardName` exactly as returned. If several cards match (e.g. Swiggy → Swiggy BLCK or Swiggy Ornge), ask which one. If none match, say the card isn't supported yet.
 2. **Country**: from the card's results and the user's currency (₹ → `in`, S$ → `sg`).
 3. **MCC**: call `ccreward_get_merchant_mcc` with the merchant or category. If it returns several MCCs, use the first (primary) one and mention the others can apply; if the user describes the transaction more precisely, pick the matching one. If nothing matches, ask for a broader category (e.g. "restaurant") or the MCC from their statement.
-4. **Card questions**: always call `ccreward_get_card_questions` (with `mcc`) before calculating, once per card per conversation.
-   - Empty → go to step 5.
+4. **Card questions**: always call `ccreward_get_card_questions` (with `mcc`) before calculating, once per card and MCC: the questions depend on the MCC, so call it again when the same card is used at a merchant with a different MCC. Don't ask again a question the user already answered for that card; reuse their answer.
+   - Empty → skip to step 5.
    - Questions whose `applicableMCCs` is empty or contains the MCC → **ask the user** with the options shown, then wait for the answer. Skip questions whose `applicableMCCs` doesn't include the MCC.
    - Only ask a question with `dependsOn` if its parent question was answered with the matching value; otherwise leave it out of `answers`.
    - **Never answer a question for the user and never use a default value to skip asking.**
 5. **Calculate**: call `ccreward_calculate_reward` with `bank`, `cardName`, `amount`, `mcc`, `country`, and `answers`. Build `answers` as one flat object: each key is a question's `name`, each value is the user's answer with its type kept (true/false as booleans, numbers as numbers, choices as the option's value, not its label). For example, the key isSwiggyTransaction with the value true, and the key swiggyPlatform with the value eligible. Pass that object serialized as a single string, not as a nested object.
 6. **Answer**: lead with the tool's `rewardText`, then the useful details (points/miles/cashback, cash value, category, rate). Keep it short.
 
-Several merchants in one message: resolve each MCC and calculate each separately (card questions only once per card), show each result, then the total.
+Several merchants in one message: resolve each MCC and calculate each separately (get card questions for each new MCC, but don't repeat a question already answered for that card), show each result, then the total.
 
 ## Workflow: "which of my cards should I use?"
 
@@ -39,7 +39,7 @@ Resolve each card with `ccreward_search_card`, then call `ccreward_get_best_card
 
 ## Transfers
 
-- "Where can my points go?" → `ccreward_get_transfer_partners` for the card.
+- "Where can my points be transferred?" → `ccreward_get_transfer_partners` for the card.
 - "Who transfers to KrisFlyer?" / "I need 100k Avios" → `ccreward_find_transfer_routes` with `target` (and `targetPoints`, `sources` or `useMyCards` if given).
 
 ## Currency
@@ -51,7 +51,7 @@ Resolve each card with `ccreward_search_card`, then call `ccreward_get_best_card
 
 ## Errors
 
-- Card not found / 0 rewards because the name is wrong → re-run `ccreward_search_card`, fix `bank`/`cardName`, retry once; otherwise say the card isn't supported yet. Don't present it as 0 rewards.
+- Card not found / 0 rewards because the name is wrong → call `ccreward_search_card` again, fix `bank`/`cardName`, retry once; otherwise say the card isn't supported yet. Don't present it as 0 rewards.
 - "Circuit breaker engaged" → the same call failed repeatedly: re-check the card name with `ccreward_search_card` instead of retrying as is.
 - Out of credits → say in one line that their ccreward account has no calculation credits left; credits keep the service fair and protect it from abuse. Point to the ccreward website for how credits work. Don't mention prices, plans, discounts or buying, and don't estimate the reward yourself.
 - Timeouts or server errors → say the service is temporarily unavailable and to try again shortly.
